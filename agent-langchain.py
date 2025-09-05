@@ -118,21 +118,12 @@ print("Interactive USD Scene Chatbot Ready!")
 print("Type 'quit' or 'exit' to end the conversation")
 print("=" * 50 + "\n")
 
-messages.append(HumanMessage("What's the distance between the chairs?"))
-
-ai_msg = llm.invoke(messages)
-messages.append(ai_msg)
-
 for tool_call in ai_msg.tool_calls:
     selected_tool = {"calculate_point_cloud_distance": calculate_point_cloud_distance}[tool_call["name"]]
     tool_msg = selected_tool.invoke(tool_call)
     messages.append(tool_msg)
 
-print(messages)
-
 ai_msg = llm.invoke(messages)
-
-print(ai_msg)
 
 """Main interactive chat loop"""
 while True:
@@ -148,41 +139,21 @@ while True:
         if not user_input:
             continue
 
+        messages.append(HumanMessage(user_input))
+
+        ai_msg = llm.invoke(messages)
+        messages.append(ai_msg)
+
         print("\nAnalyzing...")
 
-        # send to the llm and print an answer
-        response = client.responses.create(
-            model="gpt-5",
-            input=user_input,
-            conversation=conversation.id,
-            tools=tools,
-        )
 
-        for item in response.output:
-            if item.type == "function_call":
+        for tool_call in ai_msg.tool_calls:
+            selected_tool = {"calculate_point_cloud_distance": calculate_point_cloud_distance}[tool_call["name"]]
+            tool_msg = selected_tool.invoke(tool_call)
+            messages.append(tool_msg)
 
-                print(f"\nDecided to use function {item.name} for this task")
-
-                if item.name == "calculate_point_cloud_distance":
-                    arguments = json.loads(item.arguments)
-                    distance = calculate_point_cloud_distance(**arguments)
-
-                    tool_response = {
-                        "type": "function_call_output",
-                        "call_id": item.call_id,
-                        "output": json.dumps({
-                            # make sure this is a proper float
-                            "distance": distance
-                        })
-                    }
-
-                    response = client.responses.create(
-                        model="gpt-5",
-                        conversation=conversation.id,
-                        input=[tool_response]
-                    )
-
-        print(f"\nAssistant: {response.output_text}")
+        ai_msg = llm.invoke(messages)
+        print(f"\nAssistant: {ai_msg.content}")
 
     except KeyboardInterrupt:
         print("\n\nGoodbye! Thanks for using the USD Scene Chatbot.")
