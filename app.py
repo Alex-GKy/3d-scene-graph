@@ -167,7 +167,8 @@ room_layout = {
     "desk": ["bookshelf", "chair"],
     "chair": ["desk"]
 }
-visualize_room_furniture_graph(room_layout)
+
+# visualize_room_furniture_graph(room_layout)
 
 
 def estimate_surface_area(points):
