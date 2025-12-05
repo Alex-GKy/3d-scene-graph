@@ -1,0 +1,493 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+)
+
+def Xform "Scene" (
+    customData = {
+        string relationship_0 = "ceiling_0 -> wall_0 (above)"
+        string relationship_1 = "ceiling_0 -> table_2 (above)"
+        string relationship_2 = "ceiling_0 -> table_4 (above)"
+        string relationship_3 = "ceiling_0 -> table_6 (above)"
+        string relationship_4 = "ceiling_0 -> table_7 (above)"
+        string relationship_5 = "ceiling_0 -> floor_0 (above)"
+        string relationship_6 = "ceiling_0 -> chair_1 (above)"
+        string relationship_7 = "ceiling_0 -> chair_3 (above)"
+        string relationship_8 = "ceiling_0 -> chair_7 (above)"
+        string relationship_9 = "ceiling_0 -> chair_12 (above)"
+        int spatial_relationships_count = 206
+    }
+)
+{
+    def Scope "Geometry"
+    {
+        def Cube "ceiling_0" (
+            customData = {
+                int point_count = 11759
+                string semantic_label = "ceiling"
+                double volume = 33.92707730312874
+            }
+        )
+        {
+            double size = 1.618647026489405
+            double3 xformOp:translate = (2.5947927231958503, -1.118104888049154, -3.512822473967174)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "wall_0" (
+            customData = {
+                int point_count = 21562
+                string semantic_label = "wall"
+                double volume = 221.7211035983468
+            }
+        )
+        {
+            double size = 3.026256125631057
+            double3 xformOp:translate = (1.5086598158626285, -1.932834285618681, -4.66591160090576)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "wall_1" (
+            customData = {
+                int point_count = 56
+                string semantic_label = "wall"
+                double volume = 0.0719357517534427
+            }
+        )
+        {
+            double size = 0.20794649271760407
+            double3 xformOp:translate = (5.5373195075, -1.995368606607143, -5.217929950357144)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_0" (
+            customData = {
+                int point_count = 1146
+                string semantic_label = "table"
+                double volume = 0.4773579762958467
+            }
+        )
+        {
+            double size = 0.39076716631341496
+            double3 xformOp:translate = (4.269852881387434, -4.850693619458988, -5.457487706823735)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_1" (
+            customData = {
+                int point_count = 1009
+                string semantic_label = "table"
+                double volume = 0.8464948794343798
+            }
+        )
+        {
+            double size = 0.4729821845162744
+            double3 xformOp:translate = (0.619804930049554, 1.9512812631318135, -5.402126854747275)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_2" (
+            customData = {
+                int point_count = 467
+                string semantic_label = "table"
+                double volume = 0.2235973915655303
+            }
+        )
+        {
+            double size = 0.3034768600563265
+            double3 xformOp:translate = (3.7736704210492507, -2.151034159978587, -5.384475313961455)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_3" (
+            customData = {
+                int point_count = 1118
+                string semantic_label = "table"
+                double volume = 0.8876805433943775
+            }
+        )
+        {
+            double size = 0.4805319160126037
+            double3 xformOp:translate = (3.0637967615652952, 1.7468477559838997, -5.407815712629696)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_4" (
+            customData = {
+                int point_count = 441
+                string semantic_label = "table"
+                double volume = 0.15475873631609632
+            }
+        )
+        {
+            double size = 0.26844484133853447
+            double3 xformOp:translate = (1.5264440443310658, -2.0837855111564627, -5.381498203718821)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_5" (
+            customData = {
+                int point_count = 481
+                string semantic_label = "table"
+                double volume = 0.13875604571357217
+            }
+        )
+        {
+            double size = 0.25885346090185846
+            double3 xformOp:translate = (4.311659587879418, -3.7054806121829524, -5.348355986403327)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_6" (
+            customData = {
+                int point_count = 497
+                string semantic_label = "table"
+                double volume = 0.1219949668536192
+            }
+        )
+        {
+            double size = 0.24798037293024244
+            double3 xformOp:translate = (3.672123954688129, -0.40189463738430586, -5.403141273943662)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_7" (
+            customData = {
+                int point_count = 520
+                string semantic_label = "table"
+                double volume = 0.17838066160097873
+            }
+        )
+        {
+            double size = 0.2814616706344141
+            double3 xformOp:translate = (1.433894380096154, -0.4207299162115385, -5.375772769557693)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_8" (
+            customData = {
+                int point_count = 286
+                string semantic_label = "table"
+                double volume = 0.1816308023163384
+            }
+        )
+        {
+            double size = 0.2831608266046957
+            double3 xformOp:translate = (2.5675741438461537, -6.383093693951048, -5.3068196507342655)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "table_9" (
+            customData = {
+                int point_count = 469
+                string semantic_label = "table"
+                double volume = 0.18092024290436687
+            }
+        )
+        {
+            double size = 0.2827910920753279
+            double3 xformOp:translate = (2.1573059102345415, -4.411360312771856, -5.353843365628998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "floor_0" (
+            customData = {
+                int point_count = 24645
+                string semantic_label = "floor"
+                double volume = 13.198260622741218
+            }
+        )
+        {
+            double size = 1.181613845093271
+            double3 xformOp:translate = (2.589712979371881, -1.1987155439496855, -5.824388356740921)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "furniture_0" (
+            customData = {
+                int point_count = 1165
+                string semantic_label = "furniture"
+                double volume = 0.91083362337247
+            }
+        )
+        {
+            double size = 0.4846739622188589
+            double3 xformOp:translate = (3.1322598127210304, 3.9837685573218886, -5.071057490017167)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "furniture_1" (
+            customData = {
+                int point_count = 168
+                string semantic_label = "furniture"
+                double volume = 0.031130329766390186
+            }
+        )
+        {
+            double size = 0.15728884067874893
+            double3 xformOp:translate = (0.6830949623214285, 3.55793186922619, -4.688542742916667)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "furniture_2" (
+            customData = {
+                int point_count = 1195
+                string semantic_label = "furniture"
+                double volume = 0.4599065199295764
+            }
+        )
+        {
+            double size = 0.38594598426055715
+            double3 xformOp:translate = (5.9872933977405856, -5.475865420343096, -5.314399680510461)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "furniture_3" (
+            customData = {
+                int point_count = 91
+                string semantic_label = "furniture"
+                double volume = 0.012473189731507265
+            }
+        )
+        {
+            double size = 0.1159566999617697
+            double3 xformOp:translate = (5.451006103406594, -2.007615372747252, -5.238635755274725)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "furniture_4" (
+            customData = {
+                int point_count = 116
+                string semantic_label = "furniture"
+                double volume = 0.03995956399255574
+            }
+        )
+        {
+            double size = 0.1709399547404755
+            double3 xformOp:translate = (0.07093967879310345, 3.3726705020689653, -5.514683818103449)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "furniture_5" (
+            customData = {
+                int point_count = 23
+                string semantic_label = "furniture"
+                double volume = 0.000429102907455209
+            }
+        )
+        {
+            double size = 0.1
+            double3 xformOp:translate = (3.2037544043478254, 3.9782973995652178, -5.732206718260869)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_0" (
+            customData = {
+                int point_count = 164
+                string semantic_label = "chair"
+                double volume = 0.08648098535759591
+            }
+        )
+        {
+            double size = 0.2211109314551103
+            double3 xformOp:translate = (3.5712360378048777, 2.3579179107926826, -5.541329674573171)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_1" (
+            customData = {
+                int point_count = 128
+                string semantic_label = "chair"
+                double volume = 0.09102403576229047
+            }
+        )
+        {
+            double size = 0.22491687115283776
+            double3 xformOp:translate = (3.476415218984375, -1.686364068671875, -5.484842468359375)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_2" (
+            customData = {
+                int point_count = 141
+                string semantic_label = "chair"
+                double volume = 0.09316305475320116
+            }
+        )
+        {
+            double size = 0.22666505905051038
+            double3 xformOp:translate = (2.5314676342553186, 1.1342573182978726, -5.529855288510638)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_3" (
+            customData = {
+                int point_count = 166
+                string semantic_label = "chair"
+                double volume = 0.07354747890650541
+            }
+        )
+        {
+            double size = 0.20948805656276784
+            double3 xformOp:translate = (3.082094744397591, 0.9497440716265061, -5.523703006385542)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_4" (
+            customData = {
+                int point_count = 137
+                string semantic_label = "chair"
+                double volume = 0.07203858397940505
+            }
+        )
+        {
+            double size = 0.20804553211038612
+            double3 xformOp:translate = (1.175455064160584, 1.4340782250364963, -5.522003449051095)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_5" (
+            customData = {
+                int point_count = 162
+                string semantic_label = "chair"
+                double volume = 0.07015099023429947
+            }
+        )
+        {
+            double size = 0.20621231902681758
+            double3 xformOp:translate = (2.228221474938272, -6.064651821975309, -5.483132200432099)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_6" (
+            customData = {
+                int point_count = 146
+                string semantic_label = "chair"
+                double volume = 0.09810576524192814
+            }
+        )
+        {
+            double size = 0.2306047140237236
+            double3 xformOp:translate = (4.615995504931507, -5.370231631712328, -5.511607966917808)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_7" (
+            customData = {
+                int point_count = 134
+                string semantic_label = "chair"
+                double volume = 0.09212765774919214
+            }
+        )
+        {
+            double size = 0.22582222437569144
+            double3 xformOp:translate = (1.2229301635820895, 0.09527978089552239, -5.51287895522388)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_8" (
+            customData = {
+                int point_count = 135
+                string semantic_label = "chair"
+                double volume = 0.08571025803458121
+            }
+        )
+        {
+            double size = 0.22045211606068013
+            double3 xformOp:translate = (0.042901602444444444, 2.5195982703703703, -5.505297074222223)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_9" (
+            customData = {
+                int point_count = 154
+                string semantic_label = "chair"
+                double volume = 0.06801445073528221
+            }
+        )
+        {
+            double size = 0.20409721066932698
+            double3 xformOp:translate = (3.0195892613636364, 2.5605401777272725, -5.541156592207792)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_10" (
+            customData = {
+                int point_count = 157
+                string semantic_label = "chair"
+                double volume = 0.096435960127035
+            }
+        )
+        {
+            double size = 0.22928888755924393
+            double3 xformOp:translate = (-0.1723031256687898, 2.013386140955414, -5.521358034012739)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_11" (
+            customData = {
+                int point_count = 150
+                string semantic_label = "chair"
+                double volume = 0.06835580687360018
+            }
+        )
+        {
+            double size = 0.2044380872725362
+            double3 xformOp:translate = (4.244804236266666, -3.1870746282, -5.493429892666667)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_12" (
+            customData = {
+                int point_count = 132
+                string semantic_label = "chair"
+                double volume = 0.07385572269090664
+            }
+        )
+        {
+            double size = 0.20978030945341358
+            double3 xformOp:translate = (3.704500496742424, 0.12490286530303031, -5.521980040075758)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_13" (
+            customData = {
+                int point_count = 151
+                string semantic_label = "chair"
+                double volume = 0.06512591307046013
+            }
+        )
+        {
+            double size = 0.20116601494988526
+            double3 xformOp:translate = (1.469170202913907, -1.5526002170198674, -5.483683643112583)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_14" (
+            customData = {
+                int point_count = 143
+                string semantic_label = "chair"
+                double volume = 0.09171721558789452
+            }
+        )
+        {
+            double size = 0.22548636812848682
+            double3 xformOp:translate = (1.9732948168531472, -3.9154459928671335, -5.479580872237762)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "chair_15" (
+            customData = {
+                int point_count = 157
+                string semantic_label = "chair"
+                double volume = 0.08431081975841424
+            }
+        )
+        {
+            double size = 0.21924571206448307
+            double3 xformOp:translate = (1.4204366073885353, 1.9176794646496815, -5.5292173493630585)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+
