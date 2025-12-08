@@ -38,10 +38,7 @@ def load_semantic_point_cloud(file_path, column_name='semantic_label'):
     return df.sample(n=70000, random_state=1)
 
 
-# Let us control the output of
-raw_data = load_semantic_point_cloud('./DATA/indoor_room_labelled.csv')
-# I sample here for replication goals
-# demo_data = raw_data.sample(n=100000, random_state=1)
+# Data will be loaded when script runs directly
 
 
 def visualize_semantic_pointcloud(df, point_size=2.0):
@@ -135,9 +132,6 @@ def extract_semantic_objects(df: pd.DataFrame, eps: float = 0.5,
     return objects
 
 
-objects = extract_semantic_objects(raw_data)
-
-
 def visualize_room_furniture_graph(furniture_data):
     """Builds and visualizes a graph of room furniture."""
 
@@ -208,12 +202,6 @@ def compute_object_features(objects):
     return features
 
 
-# Let us compute our features
-features = compute_object_features(objects)
-
-print()
-
-
 def is_contained(bounds1, bounds2):
     """Check if object1 is contained within object2."""
     return (np.all(bounds1['min'] >= bounds2['min']) and
@@ -275,9 +263,6 @@ def compute_spatial_relationships(objects, distance_threshold=2.0):
     return relationships
 
 
-relationships = compute_spatial_relationships(objects)
-
-
 def build_scene_graph(objects, relationships, features):
     G = nx.DiGraph()
 
@@ -298,11 +283,6 @@ def build_scene_graph(objects, relationships, features):
         G.add_edge(obj1, obj2, relationship=rel_type)
 
     return G
-
-
-scene_graph = build_scene_graph(objects, relationships, features)
-
-print()
 
 
 def analyze_scene_graph(G):
@@ -478,7 +458,8 @@ def process_semantic_pointcloud_to_usd(input_path, output_usd, eps=0.8,
     return results
 
 
-# Complete pipeline execution
-process_semantic_pointcloud_to_usd('./DATA/indoor_room_labelled.csv',
-                                   'demo_scene_c.usda', eps=0.2,
-                                   min_samples=20, distance_threshold=3.0)
+if __name__ == "__main__":
+    # Complete pipeline execution
+    process_semantic_pointcloud_to_usd('./DATA/indoor_room_labelled.csv',
+                                       'demo_scene_c.usda', eps=0.2,
+                                       min_samples=20, distance_threshold=3.0)
