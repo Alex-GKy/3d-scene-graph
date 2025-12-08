@@ -1,5 +1,5 @@
 
-Create a .env file in the top folder with the OpenAI API key: 
+Create or edit the .env file in the top folder with the OpenAI API key: 
 
 ```
 OPENAI_API_KEY="sk-proj-..."
