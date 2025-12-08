@@ -39,7 +39,7 @@ def load_semantic_point_cloud(file_path, column_name='semantic_label'):
 
 
 # Let us control the output of
-raw_data = load_semantic_point_cloud('./DATA/indoor_room_labelled_minimal.csv')
+raw_data = load_semantic_point_cloud('./DATA/indoor_room_labelled.csv')
 # I sample here for replication goals
 # demo_data = raw_data.sample(n=100000, random_state=1)
 

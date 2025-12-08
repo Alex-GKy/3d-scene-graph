@@ -22,7 +22,7 @@ print("Loading USD file context...")
 # Read the content of minimal.usda
 usda_file = "DATA/demo_scene_c.usda"
 # usda_file = "minimal.usda"
-usda_file = "DATA/demo_scene_c_minimal.usda"
+#usda_file = "DATA/demo_scene_c_minimal.usda"
 
 with open(usda_file, "r") as f:
     usd_content = f.read()
