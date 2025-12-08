@@ -1,6 +1,9 @@
 import openai
 from dotenv import load_dotenv
 
+import json
+import numpy as np
+
 load_dotenv(override=True)
 client = openai.OpenAI()
 
@@ -16,6 +19,53 @@ system_prompt = (f"You're a spatial data analyst. "
                  f"Answer questions about the objects and their "
                  f"relationships.")
 
+def calculate_point_cloud_distance(object_id_1, object_id_2):
+
+    """Calculate distance between two objects using point cloud data."""
+    print(f"\nGetting objects from the point cloud file")
+    from app import objects
+
+    if object_id_1 not in objects or object_id_2 not in objects:
+        return None
+
+    obj1_points = objects[object_id_1]['points'][['x', 'y', 'z']].values
+    obj2_points = objects[object_id_2]['points'][['x', 'y', 'z']].values
+
+    # use the distance between the two centroids
+    return np.linalg.norm(
+        objects[object_id_1]['centroid'] - objects[object_id_2]['centroid'])
+
+tools = [
+
+    {
+        "type": "function",
+        "name": "calculate_point_cloud_distance",
+        "description": "Calculate the distance between two objects in a "
+                       "point cloud using their identifiers",
+        "strict": True,
+        "parameters": {
+            "type": "object",
+            "required": [
+                "object_id_1",
+                "object_id_2"
+            ],
+            "properties": {
+                "object_id_1": {
+                    "type": "string",
+                    "description": "Identifier of the first object in the "
+                                   "point cloud, e.g., 'chair_1'."
+                },
+                "object_id_2": {
+                    "type": "string",
+                    "description": "Identifier of the second object in the "
+                                   "point cloud, e.g., 'table_2'."
+                }
+            },
+            "additionalProperties": False
+        }
+    }
+]
+
 while True:
       user_input = input("\nYou: ").strip()
 
@@ -29,7 +79,8 @@ while True:
           model="gpt-4o",
           instructions=system_prompt,
           input=user_input,
-          conversation=conversation.id
+          conversation=conversation.id,
+          tools=tools
       )
 
       print(f"\nAssistant: {response.output_text}")
