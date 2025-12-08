@@ -83,5 +83,29 @@ while True:
           tools=tools
       )
 
+      # Check if model wants to call a function
+      for item in response.output:
+          if item.type == "function_call":
+              print(f"\n[Model decided to use {item.name}]")
+
+              if item.name == "calculate_point_cloud_distance":
+                  arguments = json.loads(item.arguments)
+                  distance = calculate_point_cloud_distance(**arguments)
+
+                  tool_response = {
+                      "type": "function_call_output",
+                      "call_id": item.call_id,
+                      "output": json.dumps({
+                          # make sure this is a proper float
+                          "distance": distance
+                      })
+                  }
+
+                  response = client.responses.create(
+                      model="gpt-4o",
+                      conversation=conversation.id,
+                      input=[tool_response]
+                  )
+
       print(f"\nAssistant: {response.output_text}")
 
