@@ -16,11 +16,21 @@ system_prompt = (f"You're a spatial data analyst. "
                  f"Answer questions about the objects and their "
                  f"relationships.")
 
-response = client.responses.create(
-    model="gpt-4o",
-    instructions=system_prompt,
-    input=f"What do you think this room is used for?",
-    conversation=conversation.id
-)
-print(response.output_text)
+while True:
+      user_input = input("\nYou: ").strip()
+
+      if user_input.lower() in ['quit', 'exit']:
+          break
+
+      if not user_input:
+          continue
+
+      response = client.responses.create(
+          model="gpt-4o",
+          instructions=system_prompt,
+          input=user_input,
+          conversation=conversation.id
+      )
+
+      print(f"\nAssistant: {response.output_text}")
 
