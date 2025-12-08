@@ -1,14 +1,15 @@
+
+
 import openai
 from dotenv import load_dotenv
 
 import json
-import numpy as np
+import pandas as pd
+from scipy.spatial.distance import cdist
 
+# .env file with OPENAI_API_KEY="xyz..."
 load_dotenv(override=True)
 client = openai.OpenAI()
-
-conversation = openai.conversations.create()
-print(f"Started conversation {conversation.id}")
 
 with open("demo_scene_c.usda", "r") as f:
     usd_content = f.read()
@@ -19,29 +20,34 @@ system_prompt = (f"You're a spatial data analyst. "
                  f"Answer questions about the objects and their "
                  f"relationships.")
 
-def calculate_point_cloud_distance(object_id_1, object_id_2):
+conversation = openai.conversations.create()
+print(f"Started conversation {conversation.id}")
 
-    """Calculate distance between two objects using point cloud data."""
-    print(f"\nGetting objects from the point cloud file")
-    from app import objects
 
-    if object_id_1 not in objects or object_id_2 not in objects:
+def calculate_object_distance(object_id_1, object_id_2):
+    """Calculate the minimum distance between two bounding boxes."""
+
+    print(f"\nCalculating distance between {object_id_1} and {object_id_2}")
+
+    # Load bounding boxes
+    bounding_boxes = pd.read_csv('./DATA/bounding_boxes.csv', delimiter=';')
+
+    obj1_corners = bounding_boxes[bounding_boxes['object_label'] == object_id_1][['x', 'y', 'z']].values
+    obj2_corners = bounding_boxes[bounding_boxes['object_label'] == object_id_2][['x', 'y', 'z']].values
+
+    if len(obj1_corners) == 0 or len(obj2_corners) == 0:
         return None
 
-    obj1_points = objects[object_id_1]['points'][['x', 'y', 'z']].values
-    obj2_points = objects[object_id_2]['points'][['x', 'y', 'z']].values
-
-    # use the distance between the two centroids
-    return np.linalg.norm(
-        objects[object_id_1]['centroid'] - objects[object_id_2]['centroid'])
+    # Calculate all pairwise distances and return the minimum
+    distances = cdist(obj1_corners, obj2_corners)
+    return float(distances.min())
 
 tools = [
-
     {
         "type": "function",
-        "name": "calculate_point_cloud_distance",
-        "description": "Calculate the distance between two objects in a "
-                       "point cloud using their identifiers",
+        "name": "calculate_object_distance",
+        "description": "Calculate the minimum distance between two objects "
+                       "using their bounding boxes",
         "strict": True,
         "parameters": {
             "type": "object",
@@ -52,13 +58,13 @@ tools = [
             "properties": {
                 "object_id_1": {
                     "type": "string",
-                    "description": "Identifier of the first object in the "
-                                   "point cloud, e.g., 'chair_1'."
+                    "description": "Identifier of the first object, "
+                                   "e.g., 'chair_1'."
                 },
                 "object_id_2": {
                     "type": "string",
-                    "description": "Identifier of the second object in the "
-                                   "point cloud, e.g., 'table_2'."
+                    "description": "Identifier of the second object, "
+                                   "e.g., 'table_2'."
                 }
             },
             "additionalProperties": False
@@ -66,46 +72,48 @@ tools = [
     }
 ]
 
+print("Interactive USD Scene Chatbot Ready!")
+print("Type 'quit' or 'exit' to end the conversation")
+
 while True:
-      user_input = input("\nYou: ").strip()
+    user_input = input("\nYou: ").strip()
 
-      if user_input.lower() in ['quit', 'exit']:
-          break
+    if user_input.lower() in ['quit', 'exit']:
+        break
 
-      if not user_input:
-          continue
+    if not user_input:
+        continue
 
-      response = client.responses.create(
-          model="gpt-4o",
-          instructions=system_prompt,
-          input=user_input,
-          conversation=conversation.id,
-          tools=tools
-      )
+    response = client.responses.create(
+        model="gpt-4o",
+        instructions=system_prompt,
+        conversation=conversation.id,
+        input=user_input,
+        # tools=tools,
+    )
 
-      # Check if model wants to call a function
-      for item in response.output:
-          if item.type == "function_call":
-              print(f"\n[Model decided to use {item.name}]")
+    for item in response.output:
+        if item.type == "function_call":
+            print(f"\n[Model decided to use {item.name}]")
 
-              if item.name == "calculate_point_cloud_distance":
-                  arguments = json.loads(item.arguments)
-                  distance = calculate_point_cloud_distance(**arguments)
+            if item.name == "calculate_object_distance":
+                arguments = json.loads(item.arguments)
+                distance = calculate_object_distance(**arguments)
 
-                  tool_response = {
-                      "type": "function_call_output",
-                      "call_id": item.call_id,
-                      "output": json.dumps({
-                          # make sure this is a proper float
-                          "distance": distance
-                      })
-                  }
+                print(f"Distance: {distance}")
 
-                  response = client.responses.create(
-                      model="gpt-4o",
-                      conversation=conversation.id,
-                      input=[tool_response]
-                  )
+                tool_response = {
+                    "type": "function_call_output",
+                    "call_id": item.call_id,
+                    "output": json.dumps({
+                        "distance": distance
+                    })
+                }
 
-      print(f"\nAssistant: {response.output_text}")
+                response = client.responses.create(
+                    model="gpt-4o",
+                    conversation=conversation.id,
+                    input=[tool_response]
+                )
 
+    print(f"\nAssistant: {response.output_text}")

@@ -5,6 +5,7 @@
 import openai
 from dotenv import load_dotenv
 
+# .env file with OPENAI_API_KEY="xyz..."
 load_dotenv(override=True)
 client = openai.OpenAI()
 
@@ -19,15 +20,14 @@ response = client.responses.create(
 print(response.output_text)
 
 
-### Explain conversations
-
+### Explain conversations and why they are important
 
 ### Add USD file
 
 with open("demo_scene_c.usda", "r") as f:
     usd_content = f.read()
 
-input=f"Tell me about this file: {usd_content}",
+input=f"What's in this scene: {usd_content}",
 
 ### Add a prompt
 
@@ -82,9 +82,12 @@ What's the distance between table 0 and table 2?
 
 """
 
-### We see that it does calculate, but not so well yet... What to do?
-### We can allow it to do so called function calling, which means it uses
-### other tools to complete its work. A popular example is web search, but
+### We see that it does calculate, but it uses whatever data it has in the 
+### USD file... this is great because it's fast and flexible, but maybe we 
+### have some super specific algorithm that is much more accurate and runs 
+### on the point cloud. What to do?
+### We can allow the assistant to do a so-called function calling, which means 
+### it uses other tools to complete its work. A popular example is web search, but
 ### OpenAI can do a lot more, even use an own computer with a browser.
 ### In our case, we want to use a more specialized function to calculate
 ### distances
@@ -106,39 +109,39 @@ system_prompt = (f"You're a spatial data analyst. "
 
 ### then, add imports and also add an import from another file
 import json
-import numpy as np
-import openai
-from app import objects
+import pandas as pd
+from scipy.spatial.distance import cdist
 
 ### also, add the distance calculation
 
-def calculate_point_cloud_distance(object_id_1, object_id_2):
+def calculate_object_distance(object_id_1, object_id_2):
+    """Calculate minimum distance between two bounding boxes."""
 
-    """Calculate distance between two objects using point cloud data."""
-    print(f"\nGetting objects from the point cloud file")
-    from app import objects
+    print(f"\nCalculating distance between {object_id_1} and {object_id_2}")
 
-    if object_id_1 not in objects or object_id_2 not in objects:
+    # Load bounding boxes
+    bounding_boxes = pd.read_csv('./DATA/bounding_boxes.csv', delimiter=';')
+
+    obj1_corners = bounding_boxes[bounding_boxes['object_label'] == object_id_1][['x', 'y', 'z']].values
+    obj2_corners = bounding_boxes[bounding_boxes['object_label'] == object_id_2][['x', 'y', 'z']].values
+
+    if len(obj1_corners) == 0 or len(obj2_corners) == 0:
         return None
 
-    obj1_points = objects[object_id_1]['points'][['x', 'y', 'z']].values
-    obj2_points = objects[object_id_2]['points'][['x', 'y', 'z']].values
-
-    # use the distance between the two centroids
-    return np.linalg.norm(
-        objects[object_id_1]['centroid'] - objects[object_id_2]['centroid'])
+    # Calculate all pairwise distances and return the minimum
+    distances = cdist(obj1_corners, obj2_corners)
+    return float(distances.min())
 
 
 ### but now, we need to tell it that it actually has this tool, and for that
 ### we need a tool definition
 
 tools = [
-
     {
         "type": "function",
-        "name": "calculate_point_cloud_distance",
-        "description": "Calculate the distance between two objects in a "
-                       "point cloud using their identifiers",
+        "name": "calculate_object_distance",
+        "description": "Calculate the minimum distance between two objects "
+                       "using their bounding boxes",
         "strict": True,
         "parameters": {
             "type": "object",
@@ -149,13 +152,13 @@ tools = [
             "properties": {
                 "object_id_1": {
                     "type": "string",
-                    "description": "Identifier of the first object in the "
-                                   "point cloud, e.g., 'chair_1'."
+                    "description": "Identifier of the first object, "
+                                   "e.g., 'chair_1'."
                 },
                 "object_id_2": {
                     "type": "string",
-                    "description": "Identifier of the second object in the "
-                                   "point cloud, e.g., 'table_2'."
+                    "description": "Identifier of the second object, "
+                                   "e.g., 'table_2'."
                 }
             },
             "additionalProperties": False
@@ -183,30 +186,32 @@ response = client.responses.create(
 ### add the function call below the response in the chat loop
 
 # Check if model wants to call a function
-      for item in response.output:
-          if item.type == "function_call":
-              print(f"\n[Model decided to use {item.name}]")
 
-              if item.name == "calculate_point_cloud_distance":
-                  arguments = json.loads(item.arguments)
-                  distance = calculate_point_cloud_distance(**arguments)
+    for item in response.output:
+        if item.type == "function_call":
+            print(f"\n[Model decided to use {item.name}]")
 
-                  tool_response = {
-                      "type": "function_call_output",
-                      "call_id": item.call_id,
-                      "output": json.dumps({
-                          # make sure this is a proper float
-                          "distance": distance
-                      })
-                  }
+            if item.name == "calculate_object_distance":
+                arguments = json.loads(item.arguments)
+                distance = calculate_object_distance(**arguments)
 
-                  response = client.responses.create(
-                      model="gpt-4o",
-                      conversation=conversation.id,
-                      input=[tool_response]
-                  )
+                print(f"Distance: {distance}")
 
-      print(f"\nAssistant: {response.output_text}")
+                tool_response = {
+                    "type": "function_call_output",
+                    "call_id": item.call_id,
+                    "output": json.dumps({
+                        "distance": distance
+                    })
+                }
+
+                response = client.responses.create(
+                    model="gpt-4o",
+                    conversation=conversation.id,
+                    input=[tool_response]
+                )
+
+    print(f"\nAssistant: {response.output_text}")
 
 
 ##########
