@@ -1,42 +1,26 @@
-
-from openai import OpenAI
+import openai
 from dotenv import load_dotenv
 
-# expect a .env file containing OPENAI_API_KEY="sk-proj-iBcKBIzmO-CbJ_oKQul4dOAd0oX...
 load_dotenv(override=True)
-client = OpenAI()
+client = openai.OpenAI()
 
-# Read the content of the usd file
-usda_file = "DATA/demo_scene_c.usda"
+conversation = openai.conversations.create()
+print(f"Started conversation {conversation.id}")
 
-with open(usda_file, "r") as f:
+with open("demo_scene_c.usda", "r") as f:
     usd_content = f.read()
 
-messages = [{
-    "role": "user",
-    "content": usd_content
-}]
+system_prompt = (f"You're a spatial data analyst. "
+                 f"You have read the following USD file which contains a "
+                 f"scene: {usd_content} "
+                 f"Answer questions about the objects and their "
+                 f"relationships.")
 
-response = client.chat.completions.create(
+response = client.responses.create(
     model="gpt-4o",
-    messages=messages
+    instructions=system_prompt,
+    input=f"What do you think this room is used for?",
+    conversation=conversation.id
 )
+print(response.output_text)
 
-print(response.choices[0].message.content)
-
-messages.append({
-    "role": "assistant",
-    "content": response.choices[0].message.content
-})
-
-messages.append({
-    "role": "user",
-    "content": "What was my first question?"
-})
-
-# Try to follow up
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=messages
-)
-print(response.choices[0].message.content)
